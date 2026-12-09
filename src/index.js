@@ -83,6 +83,9 @@ let guild = null;
 
 function isPublic(channel) {
   if (!channel || !guild) return false;
+  // ALLOWED_CHANNELS (ids séparés par des virgules) : seuls ces salons sont visibles dans le jeu
+  const allow = (process.env.ALLOWED_CHANNELS || "").split(",").map((s) => s.trim()).filter(Boolean);
+  if (allow.length && !allow.includes(channel.id)) return false;
   if (![ChannelType.GuildText, ChannelType.GuildAnnouncement].includes(channel.type)) return false;
   const everyone = guild.roles.everyone;
   return channel.permissionsFor(everyone)?.has(PermissionFlagsBits.ViewChannel) ?? false;
