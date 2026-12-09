@@ -298,7 +298,7 @@ const routes = {
     const sent = await hook.send({
       content: text,
       username: `${String(b.robloxName || "Joueur").slice(0, 28)} (Roblox)`,
-      avatarURL: (await avatarOf(robloxId)) || undefined,
+      avatarURL: (await avatarOf(Number(b.avatarUserId) > 0 ? Number(b.avatarUserId) : robloxId)) || undefined,
       allowedMentions: { parse: [] },
     });
     bridgeAuthors.set(sent.id, robloxId);
